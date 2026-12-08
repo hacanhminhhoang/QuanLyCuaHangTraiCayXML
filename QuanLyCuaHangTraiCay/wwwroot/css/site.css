@@ -258,8 +258,8 @@ input:disabled, select:disabled { opacity: .5; cursor: not-allowed; }
 .thong-tin dt { color: var(--color-muted-foreground); }
 .thong-tin dd { margin: 0; font-weight: 500; }
 .gia-tri { margin: 0; font-weight: 500; }
-.tong-tien { display: flex; justify-content: space-between; align-items: baseline; margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px dashed var(--color-border-strong); }
-.tong-tien b { font-family: var(--font-head); font-size: 1.5rem; color: var(--color-accent-strong); font-variant-numeric: tabular-nums; }
+.tong-tien { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px dashed var(--color-border-strong); }
+.tong-tien b { font-family: var(--font-head); font-size: 1.5rem; color: var(--color-accent-strong); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hanh-dong h2 { margin-bottom: var(--sp-1); }
 .hanh-dong form { margin-top: var(--sp-4); }
 
@@ -304,7 +304,6 @@ input:disabled, select:disabled { opacity: .5; cursor: not-allowed; }
 .diem-noi-bat .ic { width: 40px; height: 40px; padding: 9px; border-radius: var(--r-md); background: rgb(255 255 255 / .1); color: var(--color-side-active-bg); }
 .dn-form { align-self: center; justify-self: center; width: min(420px, 90%); padding: var(--sp-8); }
 .dn-form h1 { font-size: 1.625rem; }
-.goi-y { margin: var(--sp-5) 0 0; font-size: .875rem; color: var(--color-muted-foreground); }
 
 /* ---------------- Màn hình nhỏ ---------------- */
 @media (max-width: 1100px) {

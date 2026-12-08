@@ -4,21 +4,18 @@
 <header class="tieu-de-trang">
     <div>
         <h1>Dữ liệu XML</h1>
-        <p class="phu">Đồng bộ giữa SQL Server và các file XML, kiểm tra hợp lệ theo lược đồ XSD.</p>
     </div>
 </header>
 
 <div class="luoi-hai-cot">
     <section class="the hanh-dong">
         <h2>Database → XML</h2>
-        <p class="phu">Đọc toàn bộ @FileXml.CacBang.Length bảng trong SQL Server và ghi đè các file XML trong thư mục <code>Data</code>.</p>
         <form method="post" asp-page-handler="SqlSangXml" onsubmit="return confirm('Ghi đè toàn bộ file XML bằng dữ liệu từ SQL Server?')">
             <button class="nut nut-chinh" type="submit"><svg class="ic" aria-hidden="true"><use href="#ic-code" /></svg>Tạo XML từ CSDL</button>
         </form>
     </section>
     <section class="the hanh-dong">
         <h2>XML → Database</h2>
-        <p class="phu">Kiểm tra hợp lệ rồi ghi dữ liệu XML vào SQL Server trong một transaction (lỗi thì CSDL giữ nguyên).</p>
         <form method="post" asp-page-handler="XmlSangSql" onsubmit="return confirm('Ghi đè dữ liệu SQL Server bằng dữ liệu XML?')">
             <button class="nut nut-chinh" type="submit"><svg class="ic" aria-hidden="true"><use href="#ic-database" /></svg>Cập nhật CSDL từ XML</button>
         </form>
