@@ -91,6 +91,18 @@
         @RenderBody()
     </main>
     @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        // Bấm "Lưu" 2 lần sẽ gửi 2 request (vd: tạo 2 hóa đơn giống nhau): khóa nút gửi của form POST trong lúc chờ máy chủ
+        document.addEventListener('submit', function (e) {
+            var f = e.target;
+            if (e.defaultPrevented || f.method !== 'post') return;   // đã hủy ở hộp xác nhận, hoặc form tìm kiếm (GET)
+            f.querySelectorAll('button[type=submit]').forEach(function (b) { setTimeout(function () { b.disabled = true; }); });
+        });
+        // Quay lại trang bằng nút Back: mở khóa các nút đã khóa
+        window.addEventListener('pageshow', function (e) {
+            if (e.persisted) document.querySelectorAll('button[type=submit]:disabled').forEach(function (b) { b.disabled = false; });
+        });
+    </script>
 @if (daDangNhap)
 {
     <script>

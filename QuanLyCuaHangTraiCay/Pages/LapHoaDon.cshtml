@@ -2,10 +2,7 @@
 @model LapHoaDonModel
 @{ ViewData["Title"] = "Lập hóa đơn"; }
 <header class="tieu-de-trang">
-    <div>
-        <h1>Lập hóa đơn <span class="ma">@Model.MaHD</span></h1>
-        <p class="phu">Nhập số lượng cho các loại trái cây khách mua. Tồn kho được kiểm tra và trừ khi lưu.</p>
-    </div>
+    <h1>Lập hóa đơn <span class="ma">@Model.MaHD</span></h1>
 </header>
 <form method="post" class="luoi-hoa-don">
     <section class="the">
@@ -50,8 +47,8 @@
         </select>
         <label for="ngay">Ngày lập<span class="dau-sao" aria-hidden="true">*</span></label>
         <input id="ngay" type="date" name="NgayLap" value="@Model.NgayLap.ToString("yyyy-MM-dd")" required />
-        <p class="phu" style="margin-top:12px">Nhân viên lập</p>
-        <p class="gia-tri">@User.HoTen()</p>
+        <label for="nv">Nhân viên lập</label>
+        <input id="nv" value="@User.HoTen()" readonly />
         <div class="tong-tien"><span>Tổng tiền</span><b id="tong">0 đ</b></div>
         <button class="nut nut-chinh nut-rong" type="submit"><svg class="ic" aria-hidden="true"><use href="#ic-ok" /></svg>Lưu hóa đơn</button>
     </aside>
@@ -64,7 +61,7 @@
 }
 <script>
     // Tính thành tiền ngay trên trình duyệt (server vẫn tính lại khi lưu)
-    const vnd = n => n.toLocaleString('vi-VN') + ' đ';
+    const vnd = n => n.toLocaleString('vi-VN') + '\u00A0đ';
     function tinhTong() {
         let tong = 0;
         document.querySelectorAll('.o-so-luong').forEach(o => {

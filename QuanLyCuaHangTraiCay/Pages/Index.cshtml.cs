@@ -7,7 +7,7 @@ namespace QuanLyCuaHangTraiCay.Pages
     public class IndexModel : PageModel
     {
         public const int NguongSapHet = 20;
-        public int SoTraiCay, SoKhachHang, SoHoaDonThang;
+        public int SoTraiCay, SoKhachHang, SoHoaDonThang, SoHoaDonHomNay;
         public decimal DoanhThuThang, DoanhThuHomNay;
         public List<DataRow> SapHetHang, HoaDonGanDay;
         public List<KeyValuePair<DateTime, decimal>> BayNgay;   // doanh thu từng ngày trong 7 ngày gần nhất (cũ -> mới)
@@ -25,7 +25,9 @@ namespace QuanLyCuaHangTraiCay.Pages
             SoKhachHang = FileXml.HienThi("KhachHang").Rows.Count;
             SoHoaDonThang = trongThang.Count;
             DoanhThuThang = trongThang.Sum(r => r.Field<decimal>("TongTien"));
-            DoanhThuHomNay = trongThang.Where(r => r.Field<DateTime>("NgayLap") == homNay).Sum(r => r.Field<decimal>("TongTien"));
+            var homNayDs = trongThang.Where(r => r.Field<DateTime>("NgayLap") == homNay).ToList();
+            SoHoaDonHomNay = homNayDs.Count;
+            DoanhThuHomNay = homNayDs.Sum(r => r.Field<decimal>("TongTien"));
             SapHetHang = traiCay.AsEnumerable().Where(r => r.Field<int>("SoLuongTon") < NguongSapHet)
                 .OrderBy(r => r.Field<int>("SoLuongTon")).ToList();
             HoaDonGanDay = hoaDon.AsEnumerable().OrderByDescending(r => r.Field<DateTime>("NgayLap"))

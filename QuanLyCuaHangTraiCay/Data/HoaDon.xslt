@@ -6,6 +6,8 @@
 -->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
   <xsl:output method="html" encoding="utf-8" indent="yes"/>
+  <!-- Số kiểu Việt Nam: 65.000 (giống RSS.xslt và giao diện web) -->
+  <xsl:decimal-format decimal-separator="," grouping-separator="."/>
   <xsl:param name="MaHD" select="''"/>
   <xsl:variable name="chiTiet" select="document('ChiTietHoaDon.xml')/NewDataSet/ChiTietHoaDon[MaHD = $MaHD]"/>
   <xsl:variable name="traiCay" select="document('TraiCay.xml')/NewDataSet/TraiCay"/>
@@ -13,7 +15,7 @@
   <xsl:variable name="nhanVien" select="document('NhanVien.xml')/NewDataSet/NhanVien"/>
 
   <xsl:template match="/NewDataSet">
-    <html>
+    <html lang="vi">
       <head>
         <meta charset="utf-8"/>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700&amp;family=Noto+Sans:wght@400;600&amp;display=swap"/>
@@ -31,18 +33,18 @@
           tbody tr:hover td { background: var(--tint); }
           .so { text-align: right; font-variant-numeric: tabular-nums; }
           @media print { :root { --bg: #fff; --card: #fff; --fg: #000; --muted: #333; --border: #bbb; --primary: #065f46; --accent: #92400e; } body { padding: 0; } .giay { border: 0; } }
-          h1, h3 { text-align: center; }
-          h3 { font-family: "Be Vietnam Pro", "Noto Sans", sans-serif; margin: 4px 0 20px; letter-spacing: .08em; }
+          h1, h2 { text-align: center; }
+          h2 { font-family: "Be Vietnam Pro", "Noto Sans", sans-serif; font-size: 1.17em; margin: 4px 0 20px; letter-spacing: .08em; }
           tfoot th { font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--fg); border-top: 2px solid var(--border); border-bottom: 0; }
           tfoot .tong { color: var(--accent); font-size: 1.25rem; }
           .cam-on { text-align: center; color: var(--muted); margin-top: 24px; }
         </style>
       </head>
       <body>
-        <div class="giay">
+        <main class="giay">
         <xsl:variable name="hd" select="HoaDon[MaHD = $MaHD]"/>
         <h1>CỬA HÀNG TRÁI CÂY</h1>
-        <h3>HÓA ĐƠN BÁN HÀNG</h3>
+        <h2>HÓA ĐƠN BÁN HÀNG</h2>
         <xsl:choose>
           <xsl:when test="not($hd)">
             <p>Không tìm thấy hóa đơn <b><xsl:value-of select="$MaHD"/></b>.</p>
@@ -50,7 +52,7 @@
           <xsl:otherwise>
             <p>
               Mã hóa đơn: <b><xsl:value-of select="$hd/MaHD"/></b><br/>
-              Ngày lập: <xsl:value-of select="$hd/NgayLap"/><br/>
+              Ngày lập: <xsl:value-of select="concat(substring($hd/NgayLap, 9, 2), '/', substring($hd/NgayLap, 6, 2), '/', substring($hd/NgayLap, 1, 4))"/><br/>
               Khách hàng: <xsl:value-of select="$khachHang[MaKH = $hd/MaKH]/TenKH"/><br/>
               Nhân viên: <xsl:value-of select="$nhanVien[MaNV = $hd/MaNV]/HoTen"/>
             </p>
@@ -63,19 +65,19 @@
                   <td><xsl:value-of select="$tc/TenTC"/></td>
                   <td><xsl:value-of select="$tc/DonViTinh"/></td>
                   <td class="so"><xsl:value-of select="SoLuong"/></td>
-                  <td class="so"><xsl:value-of select="format-number(DonGia, '#,##0')"/></td>
-                  <td class="so"><xsl:value-of select="format-number(ThanhTien, '#,##0')"/></td>
+                  <td class="so"><xsl:value-of select="format-number(DonGia, '#.##0')"/></td>
+                  <td class="so"><xsl:value-of select="format-number(ThanhTien, '#.##0')"/></td>
                 </tr>
               </xsl:for-each>
               <tfoot><tr>
                 <th colspan="5" class="so">Tổng tiền</th>
-                <th class="so tong"><xsl:value-of select="format-number($hd/TongTien, '#,##0')"/> đ</th>
+                <th class="so tong"><xsl:value-of select="format-number($hd/TongTien, '#.##0')"/> đ</th>
               </tr></tfoot>
             </table>
             <p class="cam-on"><i>Cảm ơn quý khách!</i></p>
           </xsl:otherwise>
         </xsl:choose>
-        </div>
+        </main>
       </body>
     </html>
   </xsl:template>

@@ -6,10 +6,7 @@
     string khoa = ch.Cot[0].Ten;
 }
 <header class="tieu-de-trang">
-    <div>
-        <h1>@ch.TieuDe</h1>
-        <p class="phu">Dữ liệu lưu tại <code>Data/@(Model.Bang).xml</code>, kiểm tra theo <code>@(Model.Bang).xsd</code> mỗi lần lưu.</p>
-    </div>
+    <h1>@ch.TieuDe</h1>
     <a class="nut" href="/Xslt?bang=@Model.Bang&amp;tuKhoa=@Model.TuKhoa" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-code" /></svg>Xem bằng XSLT<svg class="ic ic-sm" aria-hidden="true"><use href="#ic-external" /></svg><span class="sr-only"> (mở tab mới)</span></a>
 </header>
 
@@ -41,7 +38,7 @@
             string gt = Model.GiaTri.GetValueOrDefault(c.Ten, "");
             bool chiDoc = i == 0 && (Model.DangSua || ch.TienTo != null);
             bool loi = c.Ten == Model.TruongLoi;
-            bool batBuoc = i < 2 && !(c.Kieu == "password" && Model.DangSua);
+            bool batBuoc = !c.TuyChon && !(c.Kieu == "password" && Model.DangSua);
             string moTa = loi ? "loi-" + c.Ten : null;
             @:<div>
             <label for="o-@c.Ten">@c.NhanDe@if (batBuoc) {<span class="dau-sao" aria-hidden="true">*</span>}</label>

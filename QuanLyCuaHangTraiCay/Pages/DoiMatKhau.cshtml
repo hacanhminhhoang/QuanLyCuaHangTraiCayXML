@@ -3,24 +3,34 @@
 @{ ViewData["Title"] = "Đổi mật khẩu"; }
 <header class="tieu-de-trang">
     <h1>Đổi mật khẩu</h1>
-    <p class="phu">Tài khoản: <b>@User.Identity.Name</b></p>
 </header>
-<form method="post" class="the form-hep">
-    @if (Model.Loi != null)
-    {
-        <div class="alert alert-loi" role="alert" id="tom-tat-loi" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#ic-error" /></svg><span>@Model.Loi</span></div>
-    }
-    <label for="cu">Mật khẩu hiện tại</label>
-    <input id="cu" name="MatKhauCu" type="password" autocomplete="current-password" required />
-    <label for="moi">Mật khẩu mới</label>
-    <input id="moi" name="MatKhauMoi" type="password" autocomplete="new-password" required />
-    <label for="lai">Nhập lại mật khẩu mới</label>
-    <input id="lai" name="NhapLai" type="password" autocomplete="new-password" required />
-    <div class="hang-nut">
-        <button class="nut nut-chinh" type="submit"><svg class="ic" aria-hidden="true"><use href="#ic-lock" /></svg>Lưu mật khẩu</button>
-        <a class="nut" href="/">Hủy</a>
-    </div>
-</form>
+<div class="luoi-hai-cot">
+    <form method="post" class="the">
+        <h2>Mật khẩu mới</h2>
+        @if (Model.Loi != null)
+        {
+            <div class="alert alert-loi" role="alert" id="tom-tat-loi" tabindex="-1"><svg class="ic" aria-hidden="true"><use href="#ic-error" /></svg><span>@Model.Loi</span></div>
+        }
+        <label for="cu">Mật khẩu hiện tại</label>
+        <input id="cu" name="MatKhauCu" type="password" autocomplete="current-password" required />
+        <label for="moi">Mật khẩu mới</label>
+        <input id="moi" name="MatKhauMoi" type="password" autocomplete="new-password" required />
+        <label for="lai">Nhập lại mật khẩu mới</label>
+        <input id="lai" name="NhapLai" type="password" autocomplete="new-password" required />
+        <div class="hang-nut">
+            <button class="nut nut-chinh" type="submit"><svg class="ic" aria-hidden="true"><use href="#ic-lock" /></svg>Lưu mật khẩu</button>
+            <a class="nut" href="/">Hủy</a>
+        </div>
+    </form>
+    <section class="the" aria-labelledby="tieu-de-tk">
+        <h2 id="tieu-de-tk">Tài khoản</h2>
+        <dl class="thong-tin">
+            <dt>Tên đăng nhập</dt><dd>@User.Identity.Name</dd>
+            <dt>Họ tên</dt><dd>@User.HoTen()</dd>
+            <dt>Quyền</dt><dd>@(User.LaAdmin() ? "Quản lý" : "Nhân viên")</dd>
+        </dl>
+    </section>
+</div>
 @section Scripts {
     <partial name="_HienMatKhau" />
     @if (Model.Loi != null)

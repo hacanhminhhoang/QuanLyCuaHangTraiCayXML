@@ -6,16 +6,13 @@
     string tomTat = "Doanh thu 7 ngày gần nhất: " + string.Join("; ", Model.BayNgay.Select(x => x.Key.ToString("dd/MM") + " " + DinhDang.Tien(x.Value)));
 }
 <header class="tieu-de-trang">
-    <div>
-        <h1>Xin chào, @User.HoTen()</h1>
-        <p class="phu">Tình hình cửa hàng hôm nay, @DateTime.Today.ToString("dd/MM/yyyy").</p>
-    </div>
+    <h1>Xin chào, @User.HoTen()</h1>
     <a class="nut nut-chinh" href="/LapHoaDon"><svg class="ic" aria-hidden="true"><use href="#ic-plus" /></svg>Lập hóa đơn</a>
 </header>
 
 <section class="luoi-thong-ke" aria-label="Số liệu tổng quan">
     <div class="the thong-ke nhan-manh"><span>Doanh thu tháng này</span><b>@DinhDang.Tien(Model.DoanhThuThang)</b><small>@Model.SoHoaDonThang hóa đơn</small><span class="bieu-tuong" aria-hidden="true"><svg class="ic"><use href="#ic-chart" /></svg></span></div>
-    <div class="the thong-ke"><span>Doanh thu hôm nay</span><b>@DinhDang.Tien(Model.DoanhThuHomNay)</b><span class="bieu-tuong" aria-hidden="true"><svg class="ic"><use href="#ic-receipt" /></svg></span></div>
+    <div class="the thong-ke"><span>Doanh thu hôm nay</span><b>@DinhDang.Tien(Model.DoanhThuHomNay)</b><small>@Model.SoHoaDonHomNay hóa đơn</small><span class="bieu-tuong" aria-hidden="true"><svg class="ic"><use href="#ic-receipt" /></svg></span></div>
     <div class="the thong-ke"><span>Loại trái cây</span><b>@Model.SoTraiCay</b><small>@Model.SapHetHang.Count cần nhập thêm</small><span class="bieu-tuong" aria-hidden="true"><svg class="ic"><use href="#ic-fruit" /></svg></span></div>
     <div class="the thong-ke"><span>Khách hàng</span><b>@Model.SoKhachHang</b><span class="bieu-tuong" aria-hidden="true"><svg class="ic"><use href="#ic-users" /></svg></span></div>
 </section>
@@ -23,6 +20,12 @@
 <div class="luoi-hai-cot">
     <section class="the" aria-labelledby="tieu-de-bieu-do">
         <div class="the-dau"><h2 id="tieu-de-bieu-do">Doanh thu 7 ngày gần nhất</h2><span class="phu">Tổng: <b>@DinhDang.Tien(tong7)</b></span></div>
+        @if (tong7 == 0)
+        {
+            <p class="trong"><svg class="ic" aria-hidden="true"><use href="#ic-chart" /></svg>Chưa có doanh thu trong 7 ngày gần nhất. <a href="/LapHoaDon">Lập hóa đơn</a></p>
+        }
+        else
+        {
         <div class="bieu-do" role="img" aria-label="@tomTat">
             @foreach (var ngay in Model.BayNgay)
             {
@@ -34,6 +37,7 @@
                 </div>
             }
         </div>
+        }
     </section>
     <section class="the" aria-labelledby="tieu-de-sap-het">
         <div class="the-dau"><h2 id="tieu-de-sap-het">Cần nhập thêm</h2><span class="phu">tồn dưới @IndexModel.NguongSapHet</span></div>

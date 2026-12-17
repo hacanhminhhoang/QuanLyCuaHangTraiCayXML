@@ -10,7 +10,7 @@ namespace QuanLyCuaHangTraiCay.Pages
     {
         static readonly CultureInfo VI = new CultureInfo("vi-VN");
 
-        public static string Tien(object v) { return Convert.ToDecimal(v).ToString("N0", VI) + " đ"; }
+        public static string Tien(object v) { return Convert.ToDecimal(v).ToString("N0", VI) + "\u00A0đ"; } // khoảng trắng không ngắt: "0 đ" không bị xuống dòng
         public static string So(object v) { return Convert.ToDecimal(v).ToString("N0", VI); }
         public static string Ngay(object v) { return v is DateTime ? ((DateTime)v).ToString("dd/MM/yyyy") : Convert.ToString(v); }
 
