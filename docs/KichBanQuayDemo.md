@@ -91,5 +91,5 @@ Sau khi quay xong: chạy lại `git checkout -- QuanLyCuaHangTraiCay/Data` đ�
 - OBS: Output → Recording, định dạng **MP4**, bộ mã **x264** (hoặc NVENC), **1920×1080, 30 fps**, chế độ CBR **1500 kbps**.
   10 phút ≈ 110 MB, nên hoặc giữ video dưới 9 phút, hoặc đặt 1200 kbps (10 phút ≈ 90 MB). Màn hình chữ tĩnh vẫn nét ở mức này.
 - Quay xong mà vẫn quá 100 MB: nén lại bằng HandBrake, preset *Fast 1080p30*, chỉnh *Avg Bitrate* 1200.
-- Đặt tên không dấu, không cách: `BaoCao/DemoDuAn.mp4`.
+- Đặt tên không dấu, không cách: `BaoCao/Demo_QuanLyCuaHangTraiCay.mp4`.
 - Thu âm: tai nghe có micro, phòng yên tĩnh; nói chậm, tách từng cảnh bằng một nhịp nghỉ.
