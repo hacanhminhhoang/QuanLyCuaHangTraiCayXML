@@ -46,6 +46,8 @@ QuanLyCuaHangTraiCay/
   Data/                  File XML, XSD, XSLT (chương trình đọc/ghi trực tiếp tại đây)
 Database/QLCuaHangTraiCay.sql
 BaoCao/                  Báo cáo bài tập lớn (.docx)
+docs/                    Kiểm thử, kế hoạch, thiết kế giao diện
+design-system/           Hệ thống thiết kế giao diện đã chốt (MASTER.md)
 ```
 
 ## Cách chạy

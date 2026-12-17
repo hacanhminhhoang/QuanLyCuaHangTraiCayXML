@@ -204,7 +204,7 @@ UPDATE TraiCay SET DonGia = 70000 WHERE MaTC = N'TC001';
 | TC74 | Trang **Đăng nhập**: nhập mật khẩu rồi bấm biểu tượng con mắt ở cuối ô | Mật khẩu hiện ra dạng chữ; bấm lần nữa thì ẩn lại (cũng có ở trang Đổi mật khẩu) | |
 | TC75 | **Trái cây**: xem cột Số lượng tồn của trái cây có tồn dưới 20 và bằng 0 | Có chữ và biểu tượng, không chỉ màu: "15 · Sắp hết" (biểu tượng cảnh báo), "0 · Hết hàng" (biểu tượng lỗi) | |
 | TC76 | **Nhà cung cấp** → Sửa NCC001 → SĐT `12345` → Lưu | Tiêu điểm tự nhảy vào khung báo lỗi; liên kết "Đến ô cần sửa" đưa tới ô SĐT; ô viền đỏ và có dòng gợi ý "Cần 10 chữ số, bắt đầu bằng 0." ngay dưới ô | |
-| TC77 | **Tổng quan**: xem biểu đồ "Doanh thu 7 ngày gần nhất" | Có 7 cột, mỗi cột ghi số tiền và ngày; ngày hôm nay in đậm; tổng ở góc phải bằng tổng các cột; ngày không có hóa đơn hiện cột xám mảnh ghi 0 | |
+| TC77 | **Tổng quan**: xem biểu đồ "Doanh thu 7 ngày gần nhất" | Có 7 cột, mỗi cột ghi số tiền và ngày; ngày hôm nay in đậm; tổng ở góc phải bằng tổng các cột; ngày không có hóa đơn hiện cột xám mảnh ghi 0; nếu cả 7 ngày đều chưa có hóa đơn thì thay biểu đồ bằng dòng "Chưa có doanh thu trong 7 ngày gần nhất." kèm liên kết **Lập hóa đơn** | |
 
 ## 4. Xử lý sự cố thường gặp
 
@@ -219,6 +219,17 @@ UPDATE TraiCay SET DonGia = 70000 WHERE MaTC = N'TC001';
 | Số liệu khác với mô tả trong test case | Khôi phục dữ liệu mẫu bằng `git checkout -- QuanLyCuaHangTraiCay/Data` |
 | Ngày hiển thị dạng mm/dd/yyyy trong ô chọn ngày | Do ngôn ngữ của trình duyệt/Windows, không ảnh hưởng dữ liệu (XML luôn lưu `yyyy-MM-dd`) |
 
+### M. Kiểm thử bổ sung (lỗi tìm được khi rà soát)
+
+| Mã | Bước thực hiện | Kết quả mong đợi | Đạt? |
+|---|---|---|---|
+| TC78 | Đăng nhập với tên `a'b"c` (có cả nháy đơn và nháy kép), mật khẩu bất kỳ | Báo "Sai tên đăng nhập hoặc mật khẩu.", **không** hiện trang lỗi 500 | |
+| TC79 | Đăng nhập với tên `x' or '1'='1` và mật khẩu `x' or '1'='1` | Bị từ chối như sai mật khẩu (không chèn được XPath) | |
+| TC80 | Gõ địa chỉ `http://localhost:5080/Xslt?xslt=HoaDon&maHD=HD999` | Trả về 404, không in ra hóa đơn rỗng | |
+| TC81 | **Trái cây** → Thêm mới, bỏ trống **Xuất xứ** | Ô Xuất xứ có dấu `*`; trình duyệt yêu cầu nhập trước khi gửi (đúng TraiCay.xsd: minLength 1). **Khách hàng**: SĐT, Địa chỉ không có dấu `*` và được để trống | |
+| TC82 | F12 → Toggle device toolbar → iPhone, mở **Trái cây** | Trang không bị kéo rộng ngang; chỉ bảng cuộn ngang, chữ trong ô không bị ép xuống nhiều dòng | |
+| TC83 | **Lập hóa đơn** chọn trái cây → bấm đúp nhanh nút **Lưu hóa đơn** | Chỉ tạo **một** hóa đơn (nút bị khóa ngay sau lần bấm đầu) | |
+
 ## 5. Ghi kết quả
 
 | Thông tin | |
@@ -226,7 +237,7 @@ UPDATE TraiCay SET DonGia = 70000 WHERE MaTC = N'TC001';
 | Người kiểm thử | |
 | Ngày | |
 | Máy (Windows, phiên bản SQL Server) | |
-| Số test đạt / tổng | ... / 77 |
+| Số test đạt / tổng | ... / 83 |
 
 | Mã test | Mô tả lỗi | Ảnh chụp | Link Issue |
 |---|---|---|---|

@@ -1,26 +1,14 @@
 # Thiết kế giao diện
 
-Giao diện được thiết kế lại bằng skill **UI/UX Pro Max** (v2.15.0, nguồn: <https://github.com/nextlevelbuilder/ui-ux-pro-max-skill>),
-theo đúng quy trình của skill: phân tích yêu cầu → sinh hệ thống thiết kế → tra cứu từng mảng → triển khai → kiểm tra.
+Giao diện được thiết kế lại dựa trên bộ dữ liệu thiết kế **UI/UX Pro Max** (v2.15.0),
+theo quy trình: phân tích yêu cầu → sinh hệ thống thiết kế → tra cứu từng mảng → triển khai → kiểm tra.
 Toàn bộ nằm trong một file CSS thuần `QuanLyCuaHangTraiCay/wwwroot/css/site.css`, không dùng framework.
 
-## 1. Cài skill để dùng lại
+## 1. Công cụ và hệ thống thiết kế
 
-Trong Claude Code (máy của bạn):
-
-```
-/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
-/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
-```
-
-Hoặc dùng CLI (cần Node.js và Python 3; gói npm là `ui-ux-pro-max-cli`, lệnh là `uipro`):
-
-```bash
-npm install -g ui-ux-pro-max-cli
-uipro init --ai claude --global
-```
-
-Sau đó gõ yêu cầu như: *"Dùng skill ui-ux-pro-max để thiết kế trang X, giữ nguyên logic, dùng các token trong site.css"*.
+- Bộ dữ liệu thiết kế tham khảo: **UI/UX Pro Max** (mã nguồn mở, giấy phép MIT): <https://github.com/nextlevelbuilder/ui-ux-pro-max-skill>.
+- Hệ thống thiết kế đã chốt cho dự án: [`design-system/fruit-store/MASTER.md`](../design-system/fruit-store/MASTER.md).
+  Mọi trang đều theo file này (màu, font, khoảng cách, thành phần).
 
 ## 2. Phân tích yêu cầu
 
@@ -30,7 +18,7 @@ Sau đó gõ yêu cầu như: *"Dùng skill ui-ux-pro-max để thiết kế tra
 | Người dùng | Nhân viên bán hàng và chủ cửa hàng, không chuyên kỹ thuật; chủ yếu dùng máy tính, thỉnh thoảng điện thoại |
 | Ngôn ngữ | Tiếng Việt, nên font phải đủ dấu |
 | Phong cách | Flat + Data-Dense Dashboard: phẳng, không đổ bóng, mật độ vừa phải |
-| Núm chỉnh của skill | `--density 7 --motion 3 --variance 4` (dày dữ liệu, chuyển động rất nhẹ, bố cục cân bằng) |
+| Tham số tra cứu | `--density 7 --motion 3 --variance 4` (dày dữ liệu, chuyển động rất nhẹ, bố cục cân bằng) |
 
 Các truy vấn đã chạy (kèm cách dùng kết quả):
 
@@ -56,7 +44,7 @@ Tỉ lệ tương phản WCAG được tính bằng chương trình cho từng c
 | Viền ô nhập trên thẻ | 4.6 : 1 | 4.8 : 1 | ≥ 3 (viền cũ chỉ ~1.5 : 1, không đạt) |
 | Vòng focus trên thanh bên | 8 : 1 (`#a7f3d0`) | 12.6 : 1 | ≥ 3 |
 
-Palette skill đề xuất dùng `#059669` với chữ đen trên nút; nhóm đổi sang `#047857` để giữ chữ trắng mà vẫn ≥ 4.5 : 1.
+Palette được đề xuất dùng `#059669` với chữ đen trên nút; nhóm đổi sang `#047857` để giữ chữ trắng mà vẫn ≥ 4.5 : 1.
 
 - **Font:** Be Vietnam Pro (tiêu đề, số liệu lớn) và Noto Sans (nội dung), cỡ gốc 16 px, dòng 1.5, số dùng `tabular-nums`.
 - **Khoảng cách:** thang 4/8 px (`--sp-1` … `--sp-10`); bo góc 8 px (điều khiển) và 12 px (thẻ).
@@ -79,3 +67,21 @@ Palette skill đề xuất dùng `#059669` với chữ đen trên nút; nhóm đ
 - **axe-core** (WCAG 2.0/2.1/2.2 A–AA và best-practice) quét 15 trang × chế độ sáng/tối × máy tính/điện thoại: ban đầu phát hiện 3 nhóm lỗi cấu trúc (role của biểu đồ, hai vùng "complementary" trùng tên, vùng cuộn ngang không dùng được bằng bàn phím) và 1 nhóm do thiếu `caption`; đã sửa hết, kết quả cuối **0 vi phạm**.
 - Xem trực tiếp ảnh chụp từng trang (sáng, tối, điện thoại, menu kéo ra): phát hiện và sửa số tiền bị ngắt dòng, thanh bên bị cắt ở màn hình thấp, bảng nhập hàng bị hẹp.
 - Toàn bộ bộ kiểm thử cũ (logic, trình duyệt, RSS, SQL Server) vẫn đạt; thêm 6 test thủ công nhóm L trong [KiemThu.md](KiemThu.md).
+
+## 6. Chỉnh sửa lần 2 (theo góp ý)
+
+Tra cứu lại với tham số `--density 7 --motion 3 --variance 4`; kết quả chọn pattern *App Shell* (thanh lọc → dải KPI → bảng → chi tiết)
+và nêu anti-pattern "màu nhạt, năng lượng thấp". Các thay đổi:
+
+- Bỏ toàn bộ dòng chữ xám giải thích dưới tiêu đề trang và trong thẻ (Tổng quan, Danh mục, Lập hóa đơn, Hóa đơn, Nhập hàng, Phiếu nhập, Dữ liệu XML, Đăng nhập, trang XSLT).
+- Nội dung rộng tối đa 1760 px thay vì 1280 px: màn hình 1920 px không còn khoảng trống bên phải.
+- Tiêu đề trang cao cố định, thẻ số liệu và lưới 2 cột căn đều nhau; thanh lọc căn giữa theo chiều dọc.
+- Nút phụ đổi thành viền xanh đậm, nút nền nhạt giữ chữ màu chính (hết "nút bị nhạt"); khung lỗi XSD không còn viền focus xanh.
+- Hóa đơn và Phiếu nhập có dải 3 KPI (tổng tiền, số chứng từ, trung bình); Tổng quan có trạng thái trống cho biểu đồ.
+- Nhập hàng: chọn nhà cung cấp ngay trên tiêu đề; Đổi mật khẩu: bố cục 2 thẻ (form + thông tin tài khoản).
+- Điện thoại: trang không còn bị kéo rộng ngang (do `.sr-only` trong ô bảng thoát khỏi vùng cuộn), bảng cuộn ngang gọn.
+- Ảnh trong báo cáo Word được chụp lại theo đúng giao diện thật (khung 1600 px, không còn khoảng trống góc dưới trái).
+- Trang XSLT: số tiền và ngày theo kiểu Việt Nam (`xsl:decimal-format`, `1.095.000`, `dd/MM/yyyy`); thêm `lang="vi"`, vùng `<main>` và sửa thứ bậc tiêu đề.
+  axe-core quét lại 17 trang (kể cả 2 trang XSLT) × sáng/tối × máy tính/điện thoại = 68 lượt: **0 vi phạm**.
+- Slide thuyết trình: thay ảnh chụp mới, cập nhật số liệu kiểm thử (83 test thủ công, 236 kiểm tra tự động, 13 lỗi đã sửa).
+
