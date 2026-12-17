@@ -2,24 +2,18 @@
 @model NhapHangModel
 @{ ViewData["Title"] = "Nhập hàng"; }
 <header class="tieu-de-trang">
-    <div>
-        <h1>Nhập hàng <span class="ma">@Model.MaPN</span></h1>
-        <p class="phu">Chọn nhà cung cấp, nhập số lượng và đơn giá nhập cho từng trái cây. Khi lưu, tồn kho được cộng thêm.</p>
-    </div>
-</header>
-
-<form method="get" class="the thanh-loc">
-    <label>Nhà cung cấp
-        <select name="maNCC" onchange="this.form.submit()" aria-label="Nhà cung cấp">
+    <h1>Nhập hàng <span class="ma">@Model.MaPN</span></h1>
+    <form method="get" class="chon-nhanh">
+        <label for="chon-ncc">Nhà cung cấp</label>
+        <select id="chon-ncc" name="maNCC" onchange="this.form.submit()">
             @foreach (DataRow n in Model.NhaCungCap.Rows)
             {
                 <option value="@n["MaNCC"]" selected="@(n["MaNCC"].ToString() == Model.MaNCC)">@n["TenNCC"]</option>
             }
         </select>
-    </label>
-    <noscript><button class="nut" type="submit">Chọn</button></noscript>
-    <span class="phu">Đổi nhà cung cấp sẽ làm mới danh sách trái cây bên dưới.</span>
-</form>
+        <noscript><button class="nut" type="submit">Chọn</button></noscript>
+    </form>
+</header>
 
 <form method="post" class="luoi-hoa-don">
     <input type="hidden" name="maNCC" value="@Model.MaNCC" />
@@ -61,12 +55,12 @@
     </section>
     <aside class="the tom-tat" aria-label="Thông tin phiếu nhập">
         <h2>Thông tin phiếu nhập</h2>
-        <p class="phu" style="margin-top:12px">Nhà cung cấp</p>
-        <p class="gia-tri">@(Model.NhaCungCap.AsEnumerable().Where(n => n.Field<string>("MaNCC") == Model.MaNCC).Select(n => n.Field<string>("TenNCC")).FirstOrDefault())</p>
+        <label for="ncc">Nhà cung cấp</label>
+        <input id="ncc" value="@(Model.NhaCungCap.AsEnumerable().Where(n => n.Field<string>("MaNCC") == Model.MaNCC).Select(n => n.Field<string>("TenNCC")).FirstOrDefault())" readonly />
         <label for="ngay">Ngày nhập<span class="dau-sao" aria-hidden="true">*</span></label>
         <input id="ngay" type="date" name="NgayNhap" value="@Model.NgayNhap.ToString("yyyy-MM-dd")" required />
-        <p class="phu" style="margin-top:12px">Nhân viên lập</p>
-        <p class="gia-tri">@User.HoTen()</p>
+        <label for="nv">Nhân viên lập</label>
+        <input id="nv" value="@User.HoTen()" readonly />
         <div class="tong-tien"><span>Tổng tiền nhập</span><b id="tong">0 đ</b></div>
         <button class="nut nut-chinh nut-rong" type="submit"><svg class="ic" aria-hidden="true"><use href="#ic-ok" /></svg>Lưu phiếu nhập</button>
     </aside>
@@ -79,7 +73,7 @@
 }
 <script>
     // Tính thành tiền ngay trên trình duyệt (server vẫn kiểm tra và tính lại khi lưu)
-    const vnd = n => n.toLocaleString('vi-VN') + ' đ';
+    const vnd = n => n.toLocaleString('vi-VN') + '\u00A0đ';
     function tinhTong() {
         let tong = 0;
         document.querySelectorAll('tbody tr').forEach(tr => {

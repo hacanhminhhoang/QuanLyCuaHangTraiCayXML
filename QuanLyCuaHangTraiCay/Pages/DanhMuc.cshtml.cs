@@ -14,6 +14,7 @@ namespace QuanLyCuaHangTraiCay.Pages
         public string BangLienKet;   // khóa ngoại -> <select> lấy từ file XML khác
         public string CotHienThi;    // cột hiển thị của bảng liên kết
         public string Kieu = "text"; // kiểu ô input: text, number, date, tel, password (băm SHA-256 trước khi lưu)
+        public bool TuyChon;         // được để trống (khớp với lược đồ XSD); mặc định là bắt buộc
         public Cot(string ten, string nhanDe) { Ten = ten; NhanDe = nhanDe; }
     }
 
@@ -39,7 +40,7 @@ namespace QuanLyCuaHangTraiCay.Pages
                 new Cot("SDT", "Số điện thoại") { Kieu = "tel" } } },
             ["KhachHang"] = new CauHinhDanhMuc { TieuDe = "Khách hàng", TienTo = "KH", Cot = new[] {
                 new Cot("MaKH", "Mã khách hàng"), new Cot("TenKH", "Tên khách hàng"),
-                new Cot("SDT", "Số điện thoại") { Kieu = "tel" }, new Cot("DiaChi", "Địa chỉ") } },
+                new Cot("SDT", "Số điện thoại") { Kieu = "tel", TuyChon = true }, new Cot("DiaChi", "Địa chỉ") { TuyChon = true } } },
             ["NhanVien"] = new CauHinhDanhMuc { TieuDe = "Nhân viên", TienTo = "NV", ChiAdmin = true, Cot = new[] {
                 new Cot("MaNV", "Mã nhân viên"), new Cot("HoTen", "Họ tên"),
                 new Cot("GioiTinh", "Giới tính") { LuaChon = new[] { "Nam", "Nữ" } }, new Cot("NgaySinh", "Ngày sinh") { Kieu = "date" },

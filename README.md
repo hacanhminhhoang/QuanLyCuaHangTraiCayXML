@@ -46,6 +46,9 @@ QuanLyCuaHangTraiCay/
   Data/                  File XML, XSD, XSLT (chương trình đọc/ghi trực tiếp tại đây)
 Database/QLCuaHangTraiCay.sql
 BaoCao/                  Báo cáo bài tập lớn (.docx)
+docs/                    Kiểm thử, kế hoạch, thiết kế giao diện
+design-system/           Hệ thống thiết kế đã chốt (MASTER.md) cho skill UI/UX Pro Max
+.claude/skills/          Skill UI/UX Pro Max (mã nguồn mở, MIT) để thiết kế lại giao diện
 ```
 
 ## Cách chạy

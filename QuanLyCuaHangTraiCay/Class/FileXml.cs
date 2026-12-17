@@ -283,7 +283,10 @@ namespace QuanLyCuaHangTraiCay.Class
         // Vd: XPath("TraiCay", "MaTC", "TC001") -> /NewDataSet/TraiCay[MaTC='TC001']
         static string XPath(string bang, string truong, string giaTri)
         {
-            string chuoi = giaTri.Contains("'") ? "\"" + giaTri + "\"" : "'" + giaTri + "'";
+            // XPath 1.0 không có ký tự thoát: chuỗi chứa cả ' và " phải ghép bằng concat('a', "'", 'b"c')
+            string chuoi = !giaTri.Contains("'") ? "'" + giaTri + "'"
+                : !giaTri.Contains("\"") ? "\"" + giaTri + "\""
+                : "concat('" + giaTri.Replace("'", "', \"'\", '") + "')";
             return "/NewDataSet/" + bang + "[" + truong + "=" + chuoi + "]";
         }
 

@@ -23,7 +23,7 @@
           body { font-family: "Noto Sans", "Segoe UI", system-ui, sans-serif; line-height: 1.5; color: var(--fg); background: var(--bg); margin: 0; padding: 32px 16px; }
           .giay { max-width: 1100px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; }
           h1 { font-family: "Be Vietnam Pro", "Noto Sans", sans-serif; color: var(--primary); margin: 0; font-size: 1.75rem; text-wrap: balance; }
-          .phu { color: var(--muted); margin: 4px 0 20px; }
+          .phu { margin: 4px 0 20px; }
           table { border-collapse: collapse; width: 100%; font-size: .9375rem; }
           th { text-align: left; font-size: .8125rem; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 2px solid var(--border); }
           td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
@@ -39,7 +39,6 @@
         <p class="phu">
           Số dòng: <b><xsl:value-of select="count($dong)"/></b>
           <xsl:if test="$TuKhoa != ''"> · từ khóa: <b><xsl:value-of select="$TuKhoa"/></b></xsl:if>
-          · biến đổi bằng DanhSach.xslt
         </p>
         <table>
           <tr>

@@ -11,7 +11,10 @@ namespace QuanLyCuaHangTraiCay.Pages
         {
             string html;
             if (xslt == "HoaDon")
-                html = FileXml.XuatHTML("HoaDon", "HoaDon", "MaHD", maHD ?? "");
+            {
+                if (!FileXml.KiemTraMa("HoaDon", "MaHD", maHD ?? "")) return NotFound();
+                html = FileXml.XuatHTML("HoaDon", "HoaDon", "MaHD", maHD);
+            }
             else
             {
                 // Chỉ nhận tên bảng nằm trong danh sách danh mục (không cho đọc file tùy ý)

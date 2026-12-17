@@ -4,23 +4,21 @@ Giao diện được thiết kế lại bằng skill **UI/UX Pro Max** (v2.15.0,
 theo đúng quy trình của skill: phân tích yêu cầu → sinh hệ thống thiết kế → tra cứu từng mảng → triển khai → kiểm tra.
 Toàn bộ nằm trong một file CSS thuần `QuanLyCuaHangTraiCay/wwwroot/css/site.css`, không dùng framework.
 
-## 1. Cài skill để dùng lại
+## 1. Skill để dùng lại
 
-Trong Claude Code (máy của bạn):
+Skill đã được đưa thẳng vào repo tại `.claude/skills/ui-ux-pro-max/` (mã nguồn mở, giấy phép MIT, kèm file `LICENSE`).
+Mở repo bằng Claude Code là skill tự có; gõ yêu cầu như
+*"Dùng skill ui-ux-pro-max thiết kế lại trang X, giữ nguyên logic, theo design-system/fruit-store/MASTER.md"*.
 
-```
-/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
-/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
-```
-
-Hoặc dùng CLI (cần Node.js và Python 3; gói npm là `ui-ux-pro-max-cli`, lệnh là `uipro`):
+- Hệ thống thiết kế đã chốt: [`design-system/fruit-store/MASTER.md`](../design-system/fruit-store/MASTER.md) (skill đọc file này trước khi làm một trang).
+- Tra cứu trực tiếp (cần Python 3), chạy ở thư mục gốc repo:
 
 ```bash
-npm install -g ui-ux-pro-max-cli
-uipro init --ai claude --global
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "fruit grocery store inventory admin" --design-system --density 7 --motion 3 --variance 4
 ```
 
-Sau đó gõ yêu cầu như: *"Dùng skill ui-ux-pro-max để thiết kế trang X, giữ nguyên logic, dùng các token trong site.css"*.
+- Dùng cho dự án khác: chép thư mục `.claude/skills/ui-ux-pro-max` vào `~/.claude/skills/`, hoặc cài từ nguồn:
+  `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill` rồi `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill`.
 
 ## 2. Phân tích yêu cầu
 
@@ -79,3 +77,18 @@ Palette skill đề xuất dùng `#059669` với chữ đen trên nút; nhóm đ
 - **axe-core** (WCAG 2.0/2.1/2.2 A–AA và best-practice) quét 15 trang × chế độ sáng/tối × máy tính/điện thoại: ban đầu phát hiện 3 nhóm lỗi cấu trúc (role của biểu đồ, hai vùng "complementary" trùng tên, vùng cuộn ngang không dùng được bằng bàn phím) và 1 nhóm do thiếu `caption`; đã sửa hết, kết quả cuối **0 vi phạm**.
 - Xem trực tiếp ảnh chụp từng trang (sáng, tối, điện thoại, menu kéo ra): phát hiện và sửa số tiền bị ngắt dòng, thanh bên bị cắt ở màn hình thấp, bảng nhập hàng bị hẹp.
 - Toàn bộ bộ kiểm thử cũ (logic, trình duyệt, RSS, SQL Server) vẫn đạt; thêm 6 test thủ công nhóm L trong [KiemThu.md](KiemThu.md).
+
+## 6. Chỉnh sửa lần 2 (theo góp ý)
+
+Chạy lại skill với núm `--density 7 --motion 3 --variance 4`; skill chọn pattern *App Shell* (thanh lọc → dải KPI → bảng → chi tiết)
+và nêu anti-pattern "màu nhạt, năng lượng thấp". Các thay đổi:
+
+- Bỏ toàn bộ dòng chữ xám giải thích dưới tiêu đề trang và trong thẻ (Tổng quan, Danh mục, Lập hóa đơn, Hóa đơn, Nhập hàng, Phiếu nhập, Dữ liệu XML, Đăng nhập, trang XSLT).
+- Nội dung rộng tối đa 1760 px thay vì 1280 px: màn hình 1920 px không còn khoảng trống bên phải.
+- Tiêu đề trang cao cố định, thẻ số liệu và lưới 2 cột căn đều nhau; thanh lọc căn giữa theo chiều dọc.
+- Nút phụ đổi thành viền xanh đậm, nút nền nhạt giữ chữ màu chính (hết "nút bị nhạt"); khung lỗi XSD không còn viền focus xanh.
+- Hóa đơn và Phiếu nhập có dải 3 KPI (tổng tiền, số chứng từ, trung bình); Tổng quan có trạng thái trống cho biểu đồ.
+- Nhập hàng: chọn nhà cung cấp ngay trên tiêu đề; Đổi mật khẩu: bố cục 2 thẻ (form + thông tin tài khoản).
+- Điện thoại: trang không còn bị kéo rộng ngang (do `.sr-only` trong ô bảng thoát khỏi vùng cuộn), bảng cuộn ngang gọn.
+- Ảnh trong báo cáo Word được chụp lại theo đúng giao diện thật (khung 1600 px, không còn khoảng trống góc dưới trái).
+
