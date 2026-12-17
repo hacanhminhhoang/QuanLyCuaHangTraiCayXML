@@ -12,7 +12,7 @@
 
   <xsl:template match="/NewDataSet">
     <xsl:variable name="dong" select="*[$TuKhoa = '' or */text()[contains(., $TuKhoa)]]"/>
-    <html>
+    <html lang="vi">
       <head>
         <meta charset="utf-8"/>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700&amp;family=Noto+Sans:wght@400;600&amp;display=swap"/>
@@ -34,7 +34,7 @@
         </style>
       </head>
       <body>
-        <div class="giay">
+        <main class="giay">
         <h1><xsl:value-of select="$TieuDe"/></h1>
         <p class="phu">
           Số dòng: <b><xsl:value-of select="count($dong)"/></b>
@@ -63,7 +63,7 @@
             </tr>
           </xsl:for-each>
         </table>
-        </div>
+        </main>
       </body>
     </html>
   </xsl:template>

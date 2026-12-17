@@ -91,4 +91,7 @@ và nêu anti-pattern "màu nhạt, năng lượng thấp". Các thay đổi:
 - Nhập hàng: chọn nhà cung cấp ngay trên tiêu đề; Đổi mật khẩu: bố cục 2 thẻ (form + thông tin tài khoản).
 - Điện thoại: trang không còn bị kéo rộng ngang (do `.sr-only` trong ô bảng thoát khỏi vùng cuộn), bảng cuộn ngang gọn.
 - Ảnh trong báo cáo Word được chụp lại theo đúng giao diện thật (khung 1600 px, không còn khoảng trống góc dưới trái).
+- Trang XSLT: số tiền và ngày theo kiểu Việt Nam (`xsl:decimal-format`, `1.095.000`, `dd/MM/yyyy`); thêm `lang="vi"`, vùng `<main>` và sửa thứ bậc tiêu đề.
+  axe-core quét lại 17 trang (kể cả 2 trang XSLT) × sáng/tối × máy tính/điện thoại = 68 lượt: **0 vi phạm**.
+- Slide thuyết trình: thay ảnh chụp mới, cập nhật số liệu kiểm thử (83 test thủ công, 236 kiểm tra tự động, 13 lỗi đã sửa).
 
